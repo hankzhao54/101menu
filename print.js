@@ -1,4 +1,12 @@
-const defaultRestaurant = { id: "urban-bistro", name: "Urban Bistro" };
+const defaultRestaurants = [
+  { id: "101-neo", name: "101 Neo", ordering: true },
+  { id: "101-tigris", name: "101 Tigris", ordering: true },
+  { id: "101-bao", name: "101 Bao", ordering: true },
+  { id: "101-bistro", name: "101 Bistro", ordering: true },
+  { id: "101-timeout-market", name: "101 Timeout Market", ordering: false },
+  { id: "101-czako", name: "101 Czako", ordering: true }
+];
+const defaultRestaurant = defaultRestaurants[0];
 const params = new URLSearchParams(window.location.search);
 const restaurantId = params.get("restaurant") || defaultRestaurant.id;
 const from = Math.max(1, Number(params.get("from")) || 1);
@@ -10,14 +18,14 @@ function readRestaurants() {
   try {
     const saved = JSON.parse(localStorage.getItem("qr-menu:restaurants"));
     const restaurants = Array.isArray(saved) ? saved : [];
-    return [defaultRestaurant, ...restaurants.filter(item =>
+    return [...defaultRestaurants, ...restaurants.filter(item =>
       item &&
-      item.id !== defaultRestaurant.id &&
+      !defaultRestaurants.some(restaurant => restaurant.id === item.id) &&
       typeof item.id === "string" &&
       typeof item.name === "string"
     )];
   } catch {
-    return [defaultRestaurant];
+    return defaultRestaurants;
   }
 }
 

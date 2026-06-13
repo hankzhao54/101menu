@@ -239,7 +239,15 @@ let dishes = [
   }
 ];
 
-const defaultRestaurant = { id: "urban-bistro", name: "Urban Bistro" };
+const defaultRestaurants = [
+  { id: "101-neo", name: "101 Neo", ordering: true },
+  { id: "101-tigris", name: "101 Tigris", ordering: true },
+  { id: "101-bao", name: "101 Bao", ordering: true },
+  { id: "101-bistro", name: "101 Bistro", ordering: true },
+  { id: "101-timeout-market", name: "101 Timeout Market", ordering: false },
+  { id: "101-czako", name: "101 Czako", ordering: true }
+];
+const defaultRestaurant = defaultRestaurants[0];
 const restaurantStorageKey = "qr-menu:restaurants";
 const params = new URLSearchParams(window.location.search);
 const currentRestaurantId = params.get("restaurant") || defaultRestaurant.id;
@@ -250,18 +258,19 @@ function readRestaurants() {
   try {
     const saved = JSON.parse(localStorage.getItem(restaurantStorageKey));
     const restaurants = Array.isArray(saved) ? saved : [];
-    return [defaultRestaurant, ...restaurants.filter(item =>
+    return [...defaultRestaurants, ...restaurants.filter(item =>
       item &&
-      item.id !== defaultRestaurant.id &&
+      !defaultRestaurants.some(restaurant => restaurant.id === item.id) &&
       typeof item.id === "string" &&
       typeof item.name === "string"
     )];
   } catch {
-    return [defaultRestaurant];
+    return defaultRestaurants;
   }
 }
 
 const currentRestaurant = readRestaurants().find(item => item.id === currentRestaurantId) || defaultRestaurant;
+const orderingEnabled = currentRestaurant.ordering !== false;
 
 function readCustomDishes() {
   try {
@@ -454,7 +463,9 @@ function renderDish(dish) {
   const name = escapeHtml(text.name);
   const desc = escapeHtml(text.desc);
   const image = escapeHtml(dish.image);
-  const quantityControl = count
+  const quantityControl = !orderingEnabled
+    ? ""
+    : count
     ? `
       <div class="dish-stepper" aria-label="${name}">
         <button class="stepper-button" type="button" data-dec="${dish.id}" aria-label="${t("decrease")}">−</button>
@@ -485,7 +496,7 @@ function renderDish(dish) {
 
 function renderCart() {
   const stats = cartStats();
-  cartBar.hidden = stats.count === 0;
+  cartBar.hidden = !orderingEnabled || stats.count === 0;
   cartCount.textContent = stats.count;
   cartTotal.textContent = money(stats.total);
 
@@ -519,6 +530,8 @@ function renderAll() {
 }
 
 function updateQuantity(id, delta) {
+  if (!orderingEnabled) return;
+
   const next = (state.cart.get(id) || 0) + delta;
   if (next <= 0) {
     state.cart.delete(id);
@@ -531,6 +544,8 @@ function updateQuantity(id, delta) {
 }
 
 function openCart() {
+  if (!orderingEnabled) return;
+
   cartOverlay.hidden = false;
   cartDrawer.classList.add("open");
   cartDrawer.setAttribute("aria-hidden", "false");
@@ -600,4 +615,7 @@ submitOrder.addEventListener("click", () => {
 });
 
 loadSavedState();
+if (!orderingEnabled) {
+  state.cart.clear();
+}
 renderAll();

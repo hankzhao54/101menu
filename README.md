@@ -62,6 +62,8 @@ node --check app.js
 - Hide or show custom dishes without deleting them
 - Generate and copy per-table menu links in the local admin
 - Manage multiple restaurant profiles in the local admin
+- Built-in restaurant profiles for 101 Neo, 101 Tigris, 101 Bao, 101 Bistro, 101 Timeout Market, and 101 Czako
+- Menu-only mode for 101 Timeout Market
 - Generate printable QR sheets for table ranges
 - Menu categories
 - Search
