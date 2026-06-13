@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light only" />
+    <title>Menu Admin - QR Table Order</title>
+    <link rel="stylesheet" href="admin.css" />
+  </head>
+  <body>
+    <main class="admin-shell">
+      <header class="admin-header">
+        <div>
+          <p class="eyebrow">LOCAL MENU ADMIN</p>
+          <h1>Menu Manager</h1>
+        </div>
+        <a class="preview-link" href="index.html?table=7">Preview</a>
+      </header>
+
+      <section class="panel">
+        <div class="list-header">
+          <h2 id="formTitle">Add dish</h2>
+          <button id="cancelEditButton" class="ghost-button" type="button" hidden>Cancel edit</button>
+        </div>
+        <form id="dishForm" class="dish-form">
+          <label>
+            Category
+            <select id="category" required>
+              <option value="popular">Popular</option>
+              <option value="starter">Starters</option>
+              <option value="main">Mains</option>
+              <option value="pizza">Pizza</option>
+              <option value="drink">Drinks</option>
+              <option value="dessert">Desserts</option>
+            </select>
+          </label>
+
+          <label>
+            Price (Ft)
+            <input id="price" type="number" min="0" step="10" required />
+          </label>
+
+          <label>
+            Image URL
+            <input id="image" type="url" placeholder="https://..." required />
+          </label>
+
+          <label class="check-field">
+            <input id="available" type="checkbox" checked />
+            Visible in menu
+          </label>
+
+          <label>
+            English name
+            <input id="nameEn" type="text" required />
+          </label>
+
+          <label>
+            English description
+            <textarea id="descEn" rows="3" required></textarea>
+          </label>
+
+          <label>
+            English tags
+            <input id="tagsEn" type="text" placeholder="Popular, Vegetarian" />
+          </label>
+
+          <label>
+            Hungarian name
+            <input id="nameHu" type="text" required />
+          </label>
+
+          <label>
+            Hungarian description
+            <textarea id="descHu" rows="3" required></textarea>
+          </label>
+
+          <label>
+            Hungarian tags
+            <input id="tagsHu" type="text" placeholder="Nepszeru, Vegetarianus" />
+          </label>
+
+          <button class="primary-button" type="submit">Save dish</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="list-header">
+          <h2>Custom dishes</h2>
+          <div class="toolbar">
+            <button id="exportButton" class="ghost-button" type="button">Export</button>
+            <label class="import-button">
+              Import
+              <input id="importInput" type="file" accept="application/json" />
+            </label>
+            <button id="clearButton" class="ghost-button" type="button">Clear all</button>
+          </div>
+        </div>
+        <div id="dishList" class="dish-list"></div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" hidden></div>
+    <script src="admin.js"></script>
+  </body>
+</html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0" />
+    <meta name="color-scheme" content="light only" />
+    <title>BarSoft BrandApp - QR Table Order</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;500;600;700&family=Urbanist:wght@500;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero">
+        <div class="hero-media" aria-hidden="true"></div>
+        <div class="hero-top">
+          <button id="backButton" class="icon-button" type="button" aria-label="Back">&lsaquo;</button>
+          <div class="brand-mark">barsoft</div>
+          <button id="languageButton" class="icon-button language-button" type="button" aria-label="Switch language">HU</button>
+        </div>
+        <div class="store-card">
+          <div>
+            <p class="eyebrow">QR TABLE ORDER</p>
+            <h1>Urban Bistro</h1>
+            <p id="storeMeta" class="store-meta"></p>
+          </div>
+          <span id="statusPill" class="status-pill"></span>
+        </div>
+      </header>
+
+      <main>
+        <section id="searchSection" class="search-row" aria-label="Search and table">
+          <label class="search-box">
+            <span aria-hidden="true">⌕</span>
+            <input id="searchInput" type="search" autocomplete="off" />
+          </label>
+          <button id="tableButton" class="table-button" type="button"></button>
+        </section>
+
+        <nav id="categoryTabs" class="category-tabs" aria-label="Menu categories"></nav>
+
+        <section id="serviceStrip" class="service-strip" aria-label="Service information"></section>
+
+        <section id="menuList" class="menu-list" aria-live="polite"></section>
+      </main>
+    </div>
+
+    <button id="cartBar" class="cart-bar" type="button" hidden>
+      <span id="cartCount" class="cart-count">0</span>
+      <span id="cartBarLabel"></span>
+      <strong id="cartTotal">0 Ft</strong>
+    </button>
+
+    <div id="cartOverlay" class="overlay" hidden></div>
+    <aside id="cartDrawer" class="cart-drawer" aria-label="Cart" aria-hidden="true">
+      <div class="drawer-handle"></div>
+      <div class="drawer-header">
+        <div>
+          <p id="drawerEyebrow" class="eyebrow">YOUR ORDER</p>
+          <h2 id="drawerTitle"></h2>
+        </div>
+        <button id="closeCart" class="icon-button dark" type="button" aria-label="Close">&times;</button>
+      </div>
+      <div id="cartItems" class="cart-items"></div>
+      <label id="noteLabel" class="note-field">
+        <span id="noteText"></span>
+        <textarea id="orderNote" rows="3"></textarea>
+      </label>
+      <div class="summary">
+        <div><span id="subtotalLabel"></span><strong id="summarySubtotal">0 Ft</strong></div>
+        <div><span id="feeLabel"></span><strong id="summaryFee">0 Ft</strong></div>
+        <div class="summary-total"><span id="totalLabel"></span><strong id="summaryTotal">0 Ft</strong></div>
+      </div>
+      <button id="submitOrder" class="submit-button" type="button"></button>
+    </aside>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
