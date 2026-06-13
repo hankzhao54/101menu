@@ -18,6 +18,21 @@
       </header>
 
       <section class="panel">
+        <h2>Restaurant</h2>
+        <div class="restaurant-tool">
+          <label>
+            Active restaurant
+            <select id="restaurantSelect"></select>
+          </label>
+          <label>
+            New restaurant name
+            <input id="restaurantNameInput" type="text" placeholder="Downtown Bistro" />
+          </label>
+          <button id="addRestaurantButton" class="primary-button" type="button">Add restaurant</button>
+        </div>
+      </section>
+
+      <section class="panel">
         <h2>Table link</h2>
         <div class="table-link-tool">
           <label>
@@ -32,6 +47,21 @@
             <button id="copyTableUrl" class="primary-button" type="button">Copy link</button>
             <a id="openTableUrl" class="ghost-button" href="index.html?table=7">Open</a>
           </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>QR print sheet</h2>
+        <div class="qr-tool">
+          <label>
+            First table
+            <input id="firstTable" type="number" min="1" value="1" />
+          </label>
+          <label>
+            Last table
+            <input id="lastTable" type="number" min="1" value="20" />
+          </label>
+          <a id="openQrPrint" class="primary-button" href="print.html?restaurant=urban-bistro&from=1&to=20">Open print sheet</a>
         </div>
       </section>
 

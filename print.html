@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>QR Print Sheet - QR Menu</title>
+    <link rel="stylesheet" href="print.css" />
+  </head>
+  <body>
+    <header class="print-toolbar">
+      <div>
+        <p>QR PRINT SHEET</p>
+        <h1 id="sheetTitle">Restaurant QR Codes</h1>
+      </div>
+      <button type="button" onclick="window.print()">Print</button>
+    </header>
+
+    <main id="qrGrid" class="qr-grid"></main>
+
+    <script src="print.js"></script>
+  </body>
+</html>

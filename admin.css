@@ -145,6 +145,18 @@ h2 {
   margin-top: 14px;
 }
 
+.restaurant-tool {
+  display: grid;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.qr-tool {
+  display: grid;
+  gap: 12px;
+  margin-top: 14px;
+}
+
 .tool-actions {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -279,6 +291,16 @@ textarea {
 }
 
 @media (min-width: 680px) {
+  .restaurant-tool {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 180px;
+    align-items: end;
+  }
+
+  .qr-tool {
+    grid-template-columns: 1fr 1fr 220px;
+    align-items: end;
+  }
+
   .table-link-tool {
     grid-template-columns: 150px minmax(0, 1fr) 220px;
     align-items: end;

@@ -10,6 +10,9 @@ Static QR table-ordering demo inspired by the BarSoft BrandApp flow.
 - `admin.html` - local menu admin for adding custom dishes
 - `admin.css` - local admin styling
 - `admin.js` - local admin form and storage logic
+- `print.html` - printable QR sheet for table links
+- `print.css` - QR print layout
+- `print.js` - QR print link generation
 
 ## How to Open
 
@@ -58,6 +61,8 @@ node --check app.js
 - Edit, export, and import custom dishes in the local admin
 - Hide or show custom dishes without deleting them
 - Generate and copy per-table menu links in the local admin
+- Manage multiple restaurant profiles in the local admin
+- Generate printable QR sheets for table ranges
 - Menu categories
 - Search
 - Add/remove cart items

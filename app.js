@@ -239,11 +239,36 @@ let dishes = [
   }
 ];
 
-const customDishStorageKey = "qr-menu:custom-dishes";
+const defaultRestaurant = { id: "urban-bistro", name: "Urban Bistro" };
+const restaurantStorageKey = "qr-menu:restaurants";
+const params = new URLSearchParams(window.location.search);
+const currentRestaurantId = params.get("restaurant") || defaultRestaurant.id;
+const tableNumber = params.get("table") || params.get("asztal") || "11";
+const customDishStorageKey = `qr-menu:custom-dishes:${currentRestaurantId}`;
+
+function readRestaurants() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(restaurantStorageKey));
+    const restaurants = Array.isArray(saved) ? saved : [];
+    return [defaultRestaurant, ...restaurants.filter(item =>
+      item &&
+      item.id !== defaultRestaurant.id &&
+      typeof item.id === "string" &&
+      typeof item.name === "string"
+    )];
+  } catch {
+    return [defaultRestaurant];
+  }
+}
+
+const currentRestaurant = readRestaurants().find(item => item.id === currentRestaurantId) || defaultRestaurant;
 
 function readCustomDishes() {
   try {
-    const saved = JSON.parse(localStorage.getItem(customDishStorageKey));
+    const saved = JSON.parse(localStorage.getItem(customDishStorageKey)) ||
+      (currentRestaurantId === defaultRestaurant.id
+        ? JSON.parse(localStorage.getItem("qr-menu:custom-dishes"))
+        : null);
     if (!Array.isArray(saved)) return [];
 
     return saved.filter(dish =>
@@ -262,9 +287,6 @@ function readCustomDishes() {
 
 dishes = [...dishes, ...readCustomDishes()];
 
-const params = new URLSearchParams(window.location.search);
-const tableNumber = params.get("table") || params.get("asztal") || "11";
-
 const state = {
   language: "en",
   category: "popular",
@@ -272,7 +294,7 @@ const state = {
   cart: new Map()
 };
 
-const storageKey = `qr-menu:${tableNumber}`;
+const storageKey = `qr-menu:${currentRestaurantId}:${tableNumber}`;
 
 const money = value => `${value.toLocaleString("hu-HU")} Ft`;
 const byId = id => document.getElementById(id);
@@ -368,6 +390,7 @@ function applyStaticText() {
   languageButton.innerHTML = `<span class="flag-icon flag-${t("nextLanguage")}" aria-hidden="true"></span>`;
   languageButton.setAttribute("aria-label", t("switchLanguage"));
   closeCart.setAttribute("aria-label", t("close"));
+  byId("restaurantName").textContent = currentRestaurant.name;
   byId("storeMeta").textContent = t("meta")(tableNumber);
   byId("statusPill").textContent = t("open");
   searchInput.placeholder = t("search");

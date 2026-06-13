@@ -1,7 +1,11 @@
-const storageKey = "qr-menu:custom-dishes";
+const defaultRestaurant = { id: "urban-bistro", name: "Urban Bistro" };
+const restaurantStorageKey = "qr-menu:restaurants";
 const form = document.getElementById("dishForm");
 const formTitle = document.getElementById("formTitle");
 const cancelEditButton = document.getElementById("cancelEditButton");
+const restaurantSelect = document.getElementById("restaurantSelect");
+const restaurantNameInput = document.getElementById("restaurantNameInput");
+const addRestaurantButton = document.getElementById("addRestaurantButton");
 const dishList = document.getElementById("dishList");
 const clearButton = document.getElementById("clearButton");
 const exportButton = document.getElementById("exportButton");
@@ -10,8 +14,12 @@ const tableNumber = document.getElementById("tableNumber");
 const tableUrl = document.getElementById("tableUrl");
 const copyTableUrl = document.getElementById("copyTableUrl");
 const openTableUrl = document.getElementById("openTableUrl");
+const firstTable = document.getElementById("firstTable");
+const lastTable = document.getElementById("lastTable");
+const openQrPrint = document.getElementById("openQrPrint");
 const toast = document.getElementById("toast");
 let editingId = null;
+let activeRestaurantId = localStorage.getItem("qr-menu:active-restaurant") || defaultRestaurant.id;
 
 const fields = {
   category: document.getElementById("category"),
@@ -28,7 +36,11 @@ const fields = {
 
 function readDishes() {
   try {
-    const dishes = JSON.parse(localStorage.getItem(storageKey));
+    const key = getDishStorageKey();
+    const dishes = JSON.parse(localStorage.getItem(key)) ||
+      (activeRestaurantId === defaultRestaurant.id
+        ? JSON.parse(localStorage.getItem("qr-menu:custom-dishes"))
+        : null);
     return Array.isArray(dishes) ? dishes : [];
   } catch {
     return [];
@@ -36,7 +48,33 @@ function readDishes() {
 }
 
 function writeDishes(dishes) {
-  localStorage.setItem(storageKey, JSON.stringify(dishes));
+  localStorage.setItem(getDishStorageKey(), JSON.stringify(dishes));
+}
+
+function getDishStorageKey() {
+  return `qr-menu:custom-dishes:${activeRestaurantId}`;
+}
+
+function readRestaurants() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(restaurantStorageKey));
+    const restaurants = Array.isArray(saved) ? saved : [];
+    return [defaultRestaurant, ...restaurants.filter(item =>
+      item &&
+      item.id !== defaultRestaurant.id &&
+      typeof item.id === "string" &&
+      typeof item.name === "string"
+    )];
+  } catch {
+    return [defaultRestaurant];
+  }
+}
+
+function writeRestaurants(restaurants) {
+  localStorage.setItem(
+    restaurantStorageKey,
+    JSON.stringify(restaurants.filter(item => item.id !== defaultRestaurant.id))
+  );
 }
 
 function isValidDish(dish) {
@@ -92,12 +130,36 @@ function showToast(message) {
   }, 2200);
 }
 
+function renderRestaurants() {
+  const restaurants = readRestaurants();
+  if (!restaurants.some(item => item.id === activeRestaurantId)) {
+    activeRestaurantId = defaultRestaurant.id;
+  }
+
+  restaurantSelect.innerHTML = restaurants.map(restaurant => `
+    <option value="${escapeHtml(restaurant.id)}" ${restaurant.id === activeRestaurantId ? "selected" : ""}>
+      ${escapeHtml(restaurant.name)}
+    </option>
+  `).join("");
+}
+
 function buildTableUrl() {
   const table = tableNumber.value.trim() || "1";
   const url = new URL("index.html", window.location.href);
+  url.searchParams.set("restaurant", activeRestaurantId);
   url.searchParams.set("table", table);
   tableUrl.value = url.href;
   openTableUrl.href = url.href;
+}
+
+function buildPrintUrl() {
+  const from = Math.max(1, Number(firstTable.value) || 1);
+  const to = Math.max(from, Number(lastTable.value) || from);
+  const url = new URL("print.html", window.location.href);
+  url.searchParams.set("restaurant", activeRestaurantId);
+  url.searchParams.set("from", from);
+  url.searchParams.set("to", to);
+  openQrPrint.href = url.href;
 }
 
 async function copyText(value) {
@@ -132,6 +194,16 @@ function resetForm() {
   formTitle.textContent = "Add dish";
   cancelEditButton.hidden = true;
   form.reset();
+}
+
+function switchRestaurant(id) {
+  activeRestaurantId = id;
+  localStorage.setItem("qr-menu:active-restaurant", activeRestaurantId);
+  resetForm();
+  renderRestaurants();
+  renderList();
+  buildTableUrl();
+  buildPrintUrl();
 }
 
 function renderList() {
@@ -267,6 +339,31 @@ importInput.addEventListener("change", async event => {
 });
 
 tableNumber.addEventListener("input", buildTableUrl);
+firstTable.addEventListener("input", buildPrintUrl);
+lastTable.addEventListener("input", buildPrintUrl);
+
+restaurantSelect.addEventListener("change", event => {
+  switchRestaurant(event.target.value);
+});
+
+addRestaurantButton.addEventListener("click", () => {
+  const name = restaurantNameInput.value.trim();
+  if (!name) {
+    showToast("Enter a restaurant name first.");
+    return;
+  }
+
+  const restaurants = readRestaurants();
+  const id = `restaurant-${slug(name) || Date.now()}`;
+  if (!restaurants.some(item => item.id === id)) {
+    restaurants.push({ id, name });
+    writeRestaurants(restaurants);
+  }
+
+  restaurantNameInput.value = "";
+  switchRestaurant(id);
+  showToast("Restaurant added.");
+});
 
 copyTableUrl.addEventListener("click", async () => {
   try {
@@ -284,5 +381,7 @@ clearButton.addEventListener("click", () => {
   showToast("Custom dishes cleared.");
 });
 
+renderRestaurants();
 buildTableUrl();
+buildPrintUrl();
 renderList();
