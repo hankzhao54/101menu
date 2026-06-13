@@ -139,6 +139,18 @@ h2 {
   margin-top: 14px;
 }
 
+.table-link-tool {
+  display: grid;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.tool-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
 label {
   display: grid;
   gap: 6px;
@@ -267,6 +279,11 @@ textarea {
 }
 
 @media (min-width: 680px) {
+  .table-link-tool {
+    grid-template-columns: 150px minmax(0, 1fr) 220px;
+    align-items: end;
+  }
+
   .dish-form {
     grid-template-columns: 1fr 1fr;
   }

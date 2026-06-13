@@ -57,6 +57,7 @@ node --check app.js
 - Local admin page for adding custom dishes
 - Edit, export, and import custom dishes in the local admin
 - Hide or show custom dishes without deleting them
+- Generate and copy per-table menu links in the local admin
 - Menu categories
 - Search
 - Add/remove cart items

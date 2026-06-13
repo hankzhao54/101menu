@@ -18,6 +18,24 @@
       </header>
 
       <section class="panel">
+        <h2>Table link</h2>
+        <div class="table-link-tool">
+          <label>
+            Table number
+            <input id="tableNumber" type="text" inputmode="numeric" value="7" />
+          </label>
+          <label>
+            Menu URL
+            <input id="tableUrl" type="text" readonly />
+          </label>
+          <div class="tool-actions">
+            <button id="copyTableUrl" class="primary-button" type="button">Copy link</button>
+            <a id="openTableUrl" class="ghost-button" href="index.html?table=7">Open</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
         <div class="list-header">
           <h2 id="formTitle">Add dish</h2>
           <button id="cancelEditButton" class="ghost-button" type="button" hidden>Cancel edit</button>

@@ -6,6 +6,10 @@ const dishList = document.getElementById("dishList");
 const clearButton = document.getElementById("clearButton");
 const exportButton = document.getElementById("exportButton");
 const importInput = document.getElementById("importInput");
+const tableNumber = document.getElementById("tableNumber");
+const tableUrl = document.getElementById("tableUrl");
+const copyTableUrl = document.getElementById("copyTableUrl");
+const openTableUrl = document.getElementById("openTableUrl");
 const toast = document.getElementById("toast");
 let editingId = null;
 
@@ -86,6 +90,24 @@ function showToast(message) {
   showToast.timer = window.setTimeout(() => {
     toast.hidden = true;
   }, 2200);
+}
+
+function buildTableUrl() {
+  const table = tableNumber.value.trim() || "1";
+  const url = new URL("index.html", window.location.href);
+  url.searchParams.set("table", table);
+  tableUrl.value = url.href;
+  openTableUrl.href = url.href;
+}
+
+async function copyText(value) {
+  if (navigator.clipboard) {
+    await navigator.clipboard.writeText(value);
+    return;
+  }
+
+  tableUrl.select();
+  document.execCommand("copy");
 }
 
 function setEditing(dish) {
@@ -244,6 +266,17 @@ importInput.addEventListener("change", async event => {
   }
 });
 
+tableNumber.addEventListener("input", buildTableUrl);
+
+copyTableUrl.addEventListener("click", async () => {
+  try {
+    await copyText(tableUrl.value);
+    showToast("Table link copied.");
+  } catch {
+    showToast("Copy failed. Select the URL and copy it manually.");
+  }
+});
+
 clearButton.addEventListener("click", () => {
   writeDishes([]);
   resetForm();
@@ -251,4 +284,5 @@ clearButton.addEventListener("click", () => {
   showToast("Custom dishes cleared.");
 });
 
+buildTableUrl();
 renderList();
